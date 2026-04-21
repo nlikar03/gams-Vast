@@ -162,8 +162,8 @@ def train_lora(train_dataset, adapter_path):
         per_device_train_batch_size=1,
         gradient_accumulation_steps=8,
         learning_rate=1e-4,        # nižja LR za večji model
-        fp16=True,                 # na A100/3090 je fp16 stabilen
-        bf16=False,
+        fp16=False,
+        bf16=True,                 # GaMS3 uporablja bf16 internalno
         logging_steps=10,
         save_strategy="no",
         optim="paged_adamw_8bit",
@@ -177,7 +177,7 @@ def train_lora(train_dataset, adapter_path):
         model=model,
         train_dataset=train_dataset,
         args=training_args,
-        max_seq_length=MAX_SEQ,
+        processing_class=tokenizer,
     )
 
     trainer.train()
